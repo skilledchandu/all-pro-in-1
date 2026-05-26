@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Superhero Power Cards</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            text-align: center;
+            padding: 30px;
+        }
+
+        h1 {
+            margin-bottom: 20px;
+        }
+
+        #cards {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .card {
+            width: 250px;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+            text-align: left;
+        }
+
+        .card h2 {
+            margin: 0;
+            color: #007bff;
+        }
+
+        .power {
+            font-weight: bold;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>My Superhero Power Cards</h1>
+    <h3>Classes in JavaScript</h3>
+
+    <div id="cards"></div>
+
+    <script>
+        // Superhero Class
+        class Superhero {
+            constructor(name, power, level) {
+                this.name = name;
+                this.power = power;
+                this.level = level;
+            }
+
+            // Method to return HTML card
+            getCard() {
+                return `
+          <div class="card">
+            <h2>${this.name}</h2>
+            <p class="power">Power: ${this.power}</p>
+            <p>Strength Level: ${this.level}</p>
+          </div>
+        `;
+            }
+        }
+
+        // Create superhero objects
+        const hero1 = new Superhero("Thunderbolt", "Lightning Control", 95);
+        const hero2 = new Superhero("ShadowStrike", "Invisibility", 88);
+        const hero3 = new Superhero("AquaNova", "Water Manipulation", 92);
+
+        // Display cards
+        const container = document.getElementById("cards");
+        container.innerHTML =
+            hero1.getCard() +
+            hero2.getCard() +
+            hero3.getCard();
+    </script>
+
+</body>
+
+</html>

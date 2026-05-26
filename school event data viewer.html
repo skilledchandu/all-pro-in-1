@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>School Event Data Viewer</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            text-align: center;
+            padding: 40px;
+        }
+
+        #viewer {
+            margin-top: 30px;
+            padding: 20px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .loading {
+            color: #007bff;
+            font-weight: bold;
+        }
+
+        .event {
+            margin-top: 15px;
+            text-align: left;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>School Event Data Viewer</h1>
+    <h3>JSON and JS Asynchronous</h3>
+
+    <div id="viewer">
+        <p class="loading">Loading event data...</p>
+    </div>
+
+    <script>
+        // Simulate async server fetch
+        function fetchEventData() {
+            return new Promise(resolve => {
+                setTimeout(() => {
+                    const eventData = {
+                        eventName: "Annual Science Fair",
+                        date: "June 10, 2026",
+                        location: "School Auditorium",
+                        description: "Students showcase innovative science projects."
+                    };
+                    resolve(eventData);
+                }, 2000);
+            });
+        }
+
+        async function displayEventData() {
+            const viewer = document.getElementById("viewer");
+            viewer.innerHTML = "<p class='loading'>Fetching data...</p>";
+
+            // Wait for simulated server data
+            const data = await fetchEventData();
+
+            // Convert to JSON text
+            const jsonText = JSON.stringify(data);
+
+            // Parse back to JS object
+            const parsedData = JSON.parse(jsonText);
+
+            viewer.innerHTML = `
+        <h2>${parsedData.eventName}</h2>
+        <div class="event">
+          <p><strong>Date:</strong> ${parsedData.date}</p>
+          <p><strong>Location:</strong> ${parsedData.location}</p>
+          <p><strong>Description:</strong> ${parsedData.description}</p>
+        </div>
+      `;
+        }
+
+        displayEventData();
+    </script>
+
+</body>
+
+</html>
